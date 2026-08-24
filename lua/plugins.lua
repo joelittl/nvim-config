@@ -7,16 +7,28 @@ return {
       })
     end
   },
-  { "RRethy/base16-nvim" },
-  { "RedsXDD/neopywal.nvim",
-    name = "neopywal",
+  { "g-kirti/hardhat.nvim",
     lazy = false,
     priority = 1000,
-    opts = {},
     config = function()
-      require("neopywal").setup()
-    end
+      require("hardhat").setup({
+        -- optional settings
+      })
+      vim.cmd.colorscheme("hardhat")
+    end,
   },
+  { "mcauley-penney/techbase.nvim",
+    opts = {
+      italic_comments = false,
+      transparent = false,
+      hl_overrides = {},
+    },
+    init = function() vim.cmd.colorscheme("techbase") end,
+    priority = 1000
+  },
+  { 'wuelnerdotexe/vim-enfocado' },
+  { "voylin/godot_color_theme" },
+  { "0x-ximon/acario.nvim" },
 
   -- GENERAL UTILITIES =========================================================
   { "folke/which-key.nvim", lazy = true },
@@ -85,23 +97,26 @@ return {
     event = "InsertEnter",
     config = true
   },
+  { 'psliwka/termcolors.nvim' },
 
   -- COSMETIC ==================================================================
-  { "lukas-reineke/indent-blankline.nvim",
-    main = "ibl",
-    opts = {},
+  { 'saghen/blink.indent',
+    --- @module 'blink.indent'
+    --- @type blink.indent.Config,
+    -- opts = {},
     config = function()
-      require("ibl").setup({
-        indent = {
-          char = '▏'
+      require('blink.indent').setup({
+        static = {
+          char = '▏',
         },
         scope = {
-          show_start = false,
-          show_end = false
+          char = '▏',
+          highlights = { 'BlinkIndentBlue' },
         }
       })
     end
   },
+
   { "lukas-reineke/virt-column.nvim",
     opts = {},
     config = function()
